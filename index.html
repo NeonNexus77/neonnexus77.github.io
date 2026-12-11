@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirti Upparwal · Software Developer</title>
+<meta name="description" content="Kirti Upparwal: software developer and CS student at IIIT Jabalpur, building full-stack and mobile apps.">
+<style>
+:root{--bg:#0b0d12;--surface:#12151c;--line:#222733;--text:#e8eaf0;--muted:#8d93a5;--accent:#7aa2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.7 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(122,162,255,.3)}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+body:before{content:"";position:fixed;top:-300px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(closest-side,rgba(122,162,255,.12),transparent);pointer-events:none;z-index:-1}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.8);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.s{border-color:var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav .n{font-weight:700;letter-spacing:-.01em}
+nav .links a{color:var(--muted);font-size:14.5px;margin-left:26px;transition:color .2s}
+nav .links a:hover{color:var(--text)}
+
+header{padding:110px 0 90px}
+.hi{color:var(--accent);font-size:15px;font-weight:500;margin-bottom:14px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:750}
+.tagline{font-size:clamp(22px,3.4vw,30px);line-height:1.3;color:var(--muted);letter-spacing:-.02em;font-weight:500;margin-top:10px}
+.intro{color:var(--muted);margin-top:26px;max-width:600px}
+.intro b{color:var(--text);font-weight:500}
+.links-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{font-size:15px;font-weight:500;padding:10px 18px;border-radius:10px;border:1px solid var(--line);transition:.2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.p{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.p:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:34px}
+.about p{color:var(--muted);margin-bottom:16px}
+.about p b{color:var(--text);font-weight:500}
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px;margin-top:26px;font-size:15px}
+.stack div{color:var(--muted)}.stack span{color:var(--text);display:inline-block;min-width:118px}
+
+.proj{display:block;padding:26px;margin:0 -26px 10px;border-radius:14px;border:1px solid transparent;transition:.25s}
+.proj:hover{background:var(--surface);border-color:var(--line)}
+.proj:hover h3 .arr{transform:translate(3px,-3px);color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap}
+.meta .live{color:#5fd39a}
+.proj h3{font-size:21px;letter-spacing:-.015em;font-weight:600;display:flex;align-items:center;gap:8px}
+.arr{font-size:16px;color:var(--muted);transition:.2s}
+.proj p{color:var(--muted);margin-top:8px;font-size:16px}
+.proj ul{list-style:none;margin-top:10px}
+.proj li{color:var(--muted);font-size:15px;padding-left:18px;position:relative;margin:4px 0}
+.proj li:before{content:"–";position:absolute;left:0;color:var(--accent)}
+.res{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}
+.res div{font-size:13px;color:var(--muted)}.res b{display:block;font-size:20px;color:var(--text);font-weight:650}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(122,162,255,.08);color:var(--accent)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px;font-style:italic}
+
+.row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row small{color:var(--muted);font-size:14px;padding-top:2px}
+.row h3{font-size:17px;font-weight:600}.row p{color:var(--muted);font-size:15px}
+
+.contact p{color:var(--muted);max-width:520px;margin-bottom:28px}
+.contact .mail{font-size:17px;font-weight:500;color:var(--text);border-bottom:1px solid var(--accent);padding-bottom:1px}
+.contact .mail:hover{color:var(--accent)}
+.contact .links-row{margin-top:30px}
+footer{color:#555b6b;font-size:13.5px;padding:50px 0 60px;text-align:center}
+
+.r{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.r.in{opacity:1;transform:none}
+@media(max-width:640px){nav .links a:not(:last-child){display:none}header{padding:70px 0 60px}.row{grid-template-columns:1fr;gap:4px}.stack{grid-template-columns:1fr}.proj{margin:0 -14px 10px;padding:20px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+<a href="#" class="n">Kirti Upparwal</a>
+<div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<div class="wrap">
+<header>
+<div class="hi">Hi, my name is</div>
+<h1>Kirti Upparwal.</h1>
+<div class="tagline">I build full-stack and mobile apps, from the screen to the server.</div>
+<p class="intro">I'm a software developer and Computer Science student at <b>IIIT Jabalpur</b>. I work across <b>Flutter</b>, <b>Node.js</b>, <b>PostgreSQL</b> and <b>Docker</b>, and I care about apps that are secure, reliable and actually used.</p>
+<div class="links-row">
+<a class="btn p" href="https://drive.google.com/file/d/1gWuNzIxTQZ8-P-LK5RzN50zBj7Cqq8TP/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+<a class="btn" href="https://github.com/NeonNexus77" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://linkedin.com/in/kirti-upparwal" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="mailto:kirtiupparwal11@gmail.com">Email</a>
+</div>
+</header>
+
+<section id="about" class="about r">
+<h2>About</h2>
+<p>I like owning a product end to end: designing the app, writing the backend, and running the servers it lives on. My biggest project, <b>DocWallet</b>, taught me encryption, background job systems and production operations, all while serving more than a thousand users.</p>
+<p>Before building products, I spent a lot of time on <b>competitive programming</b> (500+ problems solved). It still shapes how I write code: think about edge cases first, then make it fast. I've also won a <b>24-hour hackathon</b> against 100+ teams.</p>
+<p><b>Beyond code</b>, I play table tennis competitively. <b>My team won 3rd place at Inter-IIIT</b>, competing against IIITs from across India, and I won <b>2nd place at Enthuse</b>, an inter-college tournament.</p>
+<div class="stack">
+<div><span>Languages</span>C++, Python, JavaScript, Java, Dart, SQL</div>
+<div><span>Backend</span>Node.js, Express, PostgreSQL, Redis, MongoDB</div>
+<div><span>Mobile & infra</span>Flutter, Docker, nginx, Cloudflare</div>
+<div><span>AI / ML</span>scikit-learn, Pandas, Gemini API</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="r">Projects</h2>
+
+<div class="proj r">
+<div class="meta"><span class="live">● In production</span><span>2025 – present</span></div>
+<h3>DocWallet</h3>
+<p>An encrypted app for storing and sharing personal documents. Files are encrypted on the device, so the server never sees their contents.</p>
+<ul>
+<li>Client-side AES-256-GCM encryption, with X25519 key re-wrapping for secure sharing</li>
+<li>BullMQ/Redis workers for push and email notifications, with retries and deduplication</li>
+<li>Token-based auth with revocation, plus Google and Apple sign-in</li>
+<li>Self-hosted Docker stack: PostgreSQL, PgBouncer, Redis, MinIO and nginx</li>
+</ul>
+<div class="res"><div><b>1,000+</b>active users</div><div><b>99.9%</b>uptime</div><div><b>0</b>security incidents</div></div>
+<div class="tags"><span>Flutter</span><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div>
+<div class="note">The source is private for security reasons. Architecture details are available on request.</div>
+</div>
+
+<a class="proj r" href="https://github.com/NeonNexus77/Automated-Productivity-Extension" target="_blank" rel="noopener">
+<div class="meta"><span>2025</span><span>Chrome extension</span></div>
+<h3>AI Productivity Extension <span class="arr">↗</span></h3>
+<p>A Chrome extension with a focus timer, a scheduler and an AI summarizer. The Gemini API summarizes content and saves it straight to Google Docs, cutting manual processing time by 40%.</p>
+<div class="tags"><span>JavaScript</span><span>Gemini API</span><span>Google Docs API</span></div>
+</a>
+
+<a class="proj r" href="https://github.com/NeonNexus77/Movie_Recommenedor" target="_blank" rel="noopener">
+<div class="meta"><span>2024</span><span>Machine learning</span></div>
+<h3>Movie Recommender <span class="arr">↗</span></h3>
+<p>A content-based recommendation engine over 5,000+ films. It turns cast, crew, genre and keyword data into vectors and ranks matches by cosine similarity, served through a live REST API.</p>
+<div class="tags"><span>Python</span><span>scikit-learn</span><span>REST API</span></div>
+</a>
+</section>
+
+<section id="achievements">
+<h2 class="r">Achievements & education</h2>
+<div class="row r"><small>Nov 2025</small><div><h3>Winner, "Can You Hack It" hackathon</h3><p>Competed against 100+ teams. Built and presented a working solution in 24 hours.</p></div></div>
+<div class="row r"><small>Ongoing</small><div><h3>500+ DSA problems solved</h3><p>LeetCode rating 1630, plus Codeforces and the CSES problem set.</p></div></div>
+<div class="row r"><small>2024 – 2028</small><div><h3>B.Tech in Computer Science, IIIT Jabalpur</h3><p>Coursework: DSA, DBMS, Operating Systems, Computer Networks, Computer Architecture, OOP, Data Science.</p></div></div>
+</section>
+
+<section id="contact" class="contact r">
+<h2>Contact</h2>
+<p>Have a question, an idea, or just want to talk about building things? My inbox is open.</p>
+<a class="mail" href="mailto:kirtiupparwal11@gmail.com">kirtiupparwal11@gmail.com</a>
+<div class="links-row">
+<a class="btn" href="https://github.com/NeonNexus77" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://linkedin.com/in/kirti-upparwal" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://drive.google.com/file/d/1gWuNzIxTQZ8-P-LK5RzN50zBj7Cqq8TP/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+</div>
+</section>
+</div>
+
+<footer>Designed and built by Kirti Upparwal · <span id="y"></span></footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>10));
+</script>
+</body>
+</html>
